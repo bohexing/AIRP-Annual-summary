@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIRP YEARBOOK 2026 · Rui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f7f4;--ink:#393735;--sub:#89847f;--line:#e7e3df;--pink:#b99ba0;--soft:#f0eeeb;--serif:'Playfair Display','Noto Serif SC',serif;--sans:'DM Sans','Noto Sans SC',sans-serif;--cn:'Noto Sans SC',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#eeece9;color:var(--ink);font-family:var(--sans);padding:26px 14px 60px}
+
+/* ===== 右上角图标工具栏 ===== */
+.toolbar{max-width:760px;margin:0 auto 10px;display:flex;justify-content:flex-end;align-items:center;gap:4px;padding-right:1px}
+.toolbar button{width:34px;height:34px;padding:0;border:1px solid transparent;background:transparent;color:#b6aeaa;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .25s ease,border-color .25s ease,background .25s ease,transform .2s ease}
+.toolbar button svg{width:16px;height:16px;display:block;pointer-events:none}
+.toolbar button:hover{color:var(--pink);border-color:#ece4e6;background:#f8f7f4}
+.toolbar button:active{transform:scale(.92)}
+.toolbar button:disabled{opacity:.45;cursor:wait}
+.toolbar button.is-loading svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.book{width:100%;max-width:760px;margin:auto;background:var(--paper);padding:45px 55px 50px;box-shadow:0 8px 40px #0000000b;overflow:hidden}
+.topline{display:flex;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid var(--ink);font-size:9px;letter-spacing:2px;color:var(--sub)}
+.topline span:last-child{font-style:italic}.cover{padding:52px 0 0;text-align:center}.cover-en{font-size:10px;letter-spacing:5px;color:var(--pink);margin-bottom:22px}
+.cover h1{font-family:var(--serif);font-size:clamp(45px,9vw,76px);font-weight:400;letter-spacing:-3px;line-height:1;margin:0}.cover h1 em{color:var(--pink);font-weight:400}
+.cover-cn{font-family:var(--cn);font-size:12px;font-weight:400;letter-spacing:7px;margin-top:20px;color:var(--sub)}.cover-desc{font-size:10px;letter-spacing:1.5px;color:#aaa39e;margin-top:12px}
+.cover-photo{height:225px;margin:32px auto 0;background:#f0eeeb;position:relative;overflow:hidden}
+.cover-photo img,.avatar img,.ig-avatar img{width:100%;height:100%;object-fit:cover;display:none}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#aaa39e;font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:2px;text-align:center}
+.placeholder small{font:9px var(--sans);margin-top:9px}
+.upload{cursor:pointer;position:absolute;inset:0;opacity:0;width:100%;height:100%;z-index:3}
+
+/* ===== IG 风格自我介绍卡 ===== */
+.ig-card{position:relative;z-index:4;margin-top:-42px;padding:0 2px 4px;text-align:left}
+.ig-head{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.ig-avatar{width:86px;height:86px;border-radius:50%;border:3px solid var(--paper);background:#efedeb;position:relative;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px #e9dfe1, 0 6px 20px #00000010}
+.ig-avatar .placeholder{font-size:11px;letter-spacing:1px;font-style:italic}
+.ig-id{flex:1;min-width:0}
+.ig-username{width:100%;border:0;background:transparent;font-family:var(--serif);font-size:24px;letter-spacing:-.3px;color:var(--ink);padding:0 0 3px;outline:none}
+.ig-username::placeholder{color:#c9c3be;font-family:var(--serif);font-style:italic;font-size:20px}
+.ig-handle-row{display:flex;align-items:center;gap:3px;margin-top:7px}
+.ig-handle-row .at{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--pink);line-height:1}
+.ig-handle-input{flex:1;min-width:0;border:0;border-bottom:1px dashed transparent;background:transparent;font-family:var(--sans);font-size:10px;letter-spacing:2.5px;color:var(--sub);padding:2px 0;outline:none;text-transform:lowercase;transition:border-color .2s}
+.ig-handle-input:focus{border-bottom-color:var(--pink)}
+.ig-handle-input::placeholder{color:#c9c3be;font-style:italic;letter-spacing:1.8px}
+.ig-stats{display:flex;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+.ig-stat{flex:1;text-align:center;border-right:1px solid var(--line)}
+.ig-stat:last-child{border-right:0}
+.ig-stat strong{display:block;font-family:var(--serif);font-size:16px;font-weight:400;font-style:italic;color:var(--ink);line-height:1.15}
+.ig-stat span{display:block;font-size:8px;letter-spacing:2px;color:var(--sub);margin-top:6px}
+.ig-bio textarea{width:100%;border:0;min-height:46px;font-size:13px;line-height:2.05;padding:0;background:transparent;font-family:var(--cn);color:#55504c;outline:none;resize:none;letter-spacing:.3px}
+.ig-bio textarea::placeholder{color:#c4bfba;font-size:11.5px;letter-spacing:.5px}
+
+.section{margin-top:49px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid var(--ink);margin-bottom:23px}
+.section-no{color:var(--pink);font-family:var(--serif);font-size:13px;font-style:italic}.section-title{font-family:var(--serif);font-size:25px;font-weight:400;margin:4px 0 0}.section-sub{font-size:9px;color:var(--sub);letter-spacing:1.5px}
+.field{margin-bottom:20px}.field-label{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:1px;color:var(--ink);margin-bottom:9px}
+.field-label:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--pink)}
+input[type=text],textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 2px;outline:none;color:var(--ink);font-family:var(--cn);font-size:13px;border-radius:0;resize:vertical}
+input:focus,textarea:focus{border-color:var(--pink)}input::placeholder,textarea::placeholder{color:#c4bfba;font-size:11px}textarea{min-height:76px;line-height:1.9;overflow:hidden}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.award-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.award{background:var(--soft);padding:17px 16px 15px;min-height:120px}.award-no{font-family:var(--serif);font-size:11px;color:var(--pink);font-style:italic}
+.award-name{font-family:var(--cn);font-size:16px;font-weight:500;margin:9px 0 5px;letter-spacing:1px}.award input{font-size:12px;padding:7px 0}.award-note{font-size:9px;color:#a7a09a;letter-spacing:1px;margin-top:6px}
+
+/* ===== 年度关键词：动态词云 ===== */
+.keyword-box{background:var(--soft);padding:21px 21px 23px;margin-bottom:20px;overflow:hidden}
+.keyword-box .field-label{margin-bottom:10px}
+.keyword-box textarea{border:0;min-height:44px;font-size:12.5px;color:#7d7772;line-height:1.9;letter-spacing:.3px;padding:0 2px;background:transparent}
+.keyword-box textarea::placeholder{color:#c0bab5;font-size:10.5px;letter-spacing:.4px}
+.keyword-cloud{margin-top:18px;padding-top:20px;border-top:1px dashed #e0d8d4;display:none;flex-direction:column;align-items:center;gap:11px;overflow:hidden}
+.kw-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;max-width:100%;width:100%}
+.kw{font-family:'Noto Serif SC',serif;line-height:1.22;max-width:100%;overflow-wrap:anywhere;text-align:center;font-weight:400}
+.kw-0{font-size:calc(clamp(30px,7vw,46px) * var(--s,1));color:var(--ink);font-weight:500;letter-spacing:2px}
+.kw-1{font-size:calc(clamp(18px,4vw,26px) * var(--s,1));color:#6b6560;letter-spacing:1px}
+.kw-2{font-size:calc(clamp(14px,3vw,19px) * var(--s,1));color:var(--sub);letter-spacing:1px}
+.kw-3{font-size:calc(clamp(11px,2.2vw,14px) * var(--s,1));color:#aaa39e;letter-spacing:2px}
+
+.profile-row{display:flex;gap:18px;align-items:center;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.avatar{width:92px;height:112px;background:#efedeb;flex-shrink:0;position:relative;overflow:hidden}.avatar .placeholder{font-size:12px}
+.profile-info{flex:1;min-width:0}.profile-info .field{margin-bottom:10px}.profile-info .field-label{font-size:10px}
+.memory-card{margin-bottom:25px}.memory-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.memory-heading strong{font-family:var(--cn);font-size:14px;font-weight:500}.memory-heading span{color:var(--pink);font-family:var(--serif);font-size:12px;font-style:italic}
+
+/* ===== 年度最喜欢的片段：图片高度自适应 ===== */
+.scene-photo{min-height:280px;background:#efedeb;position:relative;overflow:hidden;margin-bottom:12px;border-radius:1px}
+.scene-photo img{width:100%;height:auto;display:none;vertical-align:bottom}
+.scene-photo.has-img{min-height:0}
+.scene-photo .placeholder{font-size:12px;letter-spacing:2px}
+.scene-caption{text-align:center;font-size:12px}
+
+.quote-box{padding:25px 20px;background:var(--soft);text-align:center;margin:24px 0}.quote-mark{font-family:var(--serif);font-size:35px;line-height:1;color:var(--pink)}
+.quote-box textarea{text-align:center;min-height:70px;border:0;font-family:var(--cn);font-size:14px;line-height:1.9}
+.freewrite{background:var(--soft);padding:24px 22px;margin-bottom:22px}
+.freewrite .field-label{margin-bottom:14px}
+.freewrite textarea{border:0;min-height:300px;font-size:13px;line-height:2.1;padding:0 2px}
+.footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--ink);text-align:center}.footer-main{font-family:var(--serif);font-size:25px;font-style:italic}
+.footer-sub{font-size:9px;color:var(--sub);letter-spacing:3px;margin-top:9px}.footer-credit{margin-top:25px;font-size:9px;color:#aaa39e;letter-spacing:1px;line-height:1.8}
+.status{max-width:760px;margin:10px auto 0;text-align:right;color:#928b85;font-size:10px;letter-spacing:.5px}
+@media(max-width:560px){body{padding:0;background:var(--paper)}.toolbar{padding:10px 12px 2px;margin-bottom:0;gap:2px}.toolbar button{width:32px;height:32px}.toolbar button svg{width:15px;height:15px}.book{padding:27px 21px 40px;box-shadow:none}.cover{padding-top:42px}.cover-photo{height:185px}.ig-card{margin-top:-36px}.ig-head{gap:15px;margin-bottom:18px}.ig-avatar{width:74px;height:74px}.ig-username{font-size:21px}.ig-username::placeholder{font-size:17px}.ig-handle-input{font-size:9.5px;letter-spacing:2px}.ig-stat strong{font-size:14px}.ig-stats{padding:12px 0}.keyword-box{padding:17px 15px 19px}.kw-line{gap:5px 13px}.section{margin-top:40px}.grid-two{gap:12px}.award-grid{gap:8px}.award{padding:13px 11px}.award-name{font-size:14px}.avatar{width:78px;height:100px}.scene-photo{min-height:200px}.freewrite{padding:18px 14px}.freewrite textarea{min-height:220px}}
+@media print{body{padding:0;background:white}.toolbar,.status,.upload{display:none!important}.book{max-width:none;box-shadow:none}.section,.memory-card,.award,.freewrite,.scene-photo,.ig-card,.keyword-box{break-inside:avoid}input,textarea{color:#393735}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<button type="button" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印或保存为 PDF">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+</button>
+<button type="button" id="captureBtn" onclick="saveAsImage()" title="保存为图片" aria-label="保存为图片">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+</button>
+<button type="button" onclick="clearForm()" title="清空表单" aria-label="清空表单">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+</button>
+</div>
+<main class="book">
+<div class="topline"><span>AIRP ARCHIVE · PERSONAL EDITION</span><span>VOL. 2026 / 001</span></div>
+<header class="cover">
+<div class="cover-en">A YEAR IN MY IMAGINATION</div>
+<h1>MY <em>AIRP</em><br>YEARBOOK</h1>
+<div class="cover-cn">年度总结与记忆档案</div>
+<div class="cover-desc">365 DAYS · COUNTLESS STORIES · ENDLESS POSSIBILITIES</div>
+<div class="cover-photo"><div class="placeholder">YOUR COVER PHOTO<small>点击此处上传年度封面</small></div><img alt="封面照片"><input class="upload" type="file" accept="image/*"></div>
+
+<div class="ig-card">
+  <div class="ig-head">
+    <div class="ig-avatar"><div class="placeholder">ME</div><img alt="我的头像"><input class="upload" type="file" accept="image/*"></div>
+    <div class="ig-id">
+      <input class="ig-username" data-save type="text" placeholder="你的名字" maxlength="20">
+      <div class="ig-handle-row">
+        <span class="at">@</span><input class="ig-handle-input" data-save type="text" placeholder="social id" maxlength="30">
+      </div>
+    </div>
+  </div>
+  <div class="ig-stats">
+    <div class="ig-stat"><strong>001</strong><span>EDITION</span></div>
+    <div class="ig-stat"><strong>2026</strong><span>YEAR</span></div>
+    <div class="ig-stat"><strong>∞</strong><span>STORIES</span></div>
+    <div class="ig-stat"><strong>Rui</strong><span>EDITOR</span></div>
+  </div>
+  <div class="ig-bio"><textarea data-save placeholder="一句话介绍自己，或者写下今年的状态……"></textarea></div>
+</div>
+</header>
+<section class="section">
+<div class="section-head"><div><div class="section-no">01 / The Awards</div><h2 class="section-title">年度人物奖项</h2></div><div class="section-sub">MY PERSONAL AWARDS</div></div>
+<div class="award-grid">
+<div class="award"><div class="award-no">No. 01</div><div class="award-name">爸爸问题</div><input data-save type="text" placeholder="获奖角色姓名"><div class="award-note">我有daddy issue..</div></div>
+<div class="award"><div class="award-no">No. 02</div><div class="award-name">恋哥癖</div><input data-save type="text" placeholder="获奖角色姓名"><div class="award-note">爱上哥哥当然是哥哥的错</div></div>
+<div class="award"><div class="award-no">No. 03</div><div class="award-name">老公王</div><input data-save type="text" placeholder="获奖角色姓名"><div class="award-note">愛老公，比天長，比地久</div></div>
+<div class="award"><div class="award-no">No. 04</div><div class="award-name">犬压抑</div><input data-save type="text" placeholder="获奖角色姓名"><div class="award-note">我是狗依赖 狗瘾   爱狗人士</div></div>
+</div>
+<div class="field" style="margin-top:22px"><div class="field-label">特别提名 / 其他奖项</div><textarea data-save placeholder="骨科大王、dom帝、轻浮役、重力系……"></textarea></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="section-no">02 / The Characters</div><h2 class="section-title">年度角色档案</h2></div><div class="section-sub">THE ONES I REMEMBER</div></div>
+<div class="profile-row"><div class="avatar"><div class="placeholder">PORTRAIT<br>01</div><img alt="最喜欢的角色头像"><input class="upload" type="file" accept="image/*"></div><div class="profile-info"><div class="field"><div class="field-label">年度最喜欢的角色</div><input data-save type="text" placeholder="角色名称 / 所属世界"></div><div class="field"><div class="field-label">喜欢他的理由</div><input data-save type="text" placeholder="为什么是他？"></div></div></div>
+<div class="profile-row"><div class="avatar"><div class="placeholder">PORTRAIT<br>02</div><img alt="聊得最多的角色头像"><input class="upload" type="file" accept="image/*"></div><div class="profile-info"><div class="field"><div class="field-label">年度聊得最多的角色</div><input data-save type="text" placeholder="角色名称"></div><div class="field"><div class="field-label">相处记录</div><input data-save type="text" placeholder="陪伴时间 / 印象深刻的事"></div></div></div></section>
+<section class="section">
+<div class="section-head"><div><div class="section-no">03 / The World</div><h2 class="section-title">年度偏好与设定</h2></div><div class="section-sub">MY FICTIONAL UNIVERSE</div></div>
+<div class="keyword-box">
+<div class="field-label">年度关键词</div>
+<textarea data-save id="keywordInput" placeholder="用几个词形容你的 AIRP 这一年……&#10;用空格或逗号分隔，越靠前越重要"></textarea>
+<div class="keyword-cloud" id="keywordCloud" style="display:none"></div>
+</div>
+<div class="field"><div class="field-label">年度最喜欢的设定</div><textarea data-save placeholder="最喜欢哪一种世界观、关系设定或人物背景？"></textarea></div>
+<div class="field"><div class="field-label">年度最喜欢的关系模式</div><input data-save type="text" placeholder="例如：恨海情天、青梅竹马、破镜重圆、双向暗恋……"></div>
+<div class="field"><div class="field-label">年度最喜欢的剧情类型</div><input data-save type="text" placeholder="例如：暧昧、拉扯、纯爱、背德、悬疑、救赎……"></div>
+<div class="field"><div class="field-label">年度最喜欢的文风 / 氛围</div><input data-save type="text" placeholder="你最想沉浸其中的文字与故事质感"></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="section-no">04 / The Memories</div><h2 class="section-title">年度记忆收藏</h2></div><div class="section-sub">LITTLE MOMENTS, FOREVER</div></div>
+<div class="memory-card"><div class="memory-heading"><strong>年度最喜欢的片段</strong><span>01 — Favorite Scene</span></div>
+<div class="scene-photo"><div class="placeholder">FAVORITE SCENE<small>点击此处上传这一张片段</small></div><img alt="年度最喜欢的片段"><input class="upload" type="file" accept="image/*"></div>
+<input class="scene-caption" data-save type="text" placeholder="为这个片段写一句简短说明……">
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="section-no">05 / The Confession</div><h2 class="section-title">年度私人手记</h2></div><div class="section-sub">A LETTER TO MYSELF</div></div>
+<div class="freewrite">
+<div class="field-label">想到什么就写什么</div>
+<textarea data-save placeholder="今年最幸福的时刻、最大的遗憾、AIRP 的使用感想、想对今年的自己说的话、明年还想尝试的故事……&#10;&#10;都可以写在这里。不必写得漂亮，真心就好。"></textarea>
+</div>
+<div class="quote-box"><div style="font-family:var(--serif);font-size:15px;margin:0 0 13px">One last thing...</div><textarea data-save placeholder="如果这一年是一部电影，你会给它取什么名字？"></textarea></div>
+</section>
+<footer class="footer"><div class="footer-main">End of the chapter.</div><div class="footer-sub">BUT NOT THE END OF THE STORY</div><div class="footer-credit">AIRP YEARBOOK 2026 · EDITED BY RUI<br><span style="display:block;margin-top:7px">MADE OF STORIES, SAVED IN MEMORY.</span></div></footer>
+</main>
+<div class="status" id="status">填写内容会自动保存在当前浏览器</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'"></script>
+<script>
+const fields=[...document.querySelectorAll('[data-save]')];
+const key='airp-yearbook-2026-rui';
+const textareas=[...document.querySelectorAll('textarea')];
+const keywordInput=document.getElementById('keywordInput');
+const keywordCloud=document.getElementById('keywordCloud');
+
+/* ===== 自动高度 ===== */
+function autoGrow(el){
+  el.style.height='auto';
+  el.style.height=el.scrollHeight+'px';
+}
+
+/* ===== 年度关键词词云 ===== */
+function kwSizeFactor(w){
+  const n=[...w].length;
+  if(n<=5) return 1;
+  if(n<=8) return .8;
+  if(n<=12) return .62;
+  return .5;
+}
+function makeKw(w,lvl){
+  const s=document.createElement('span');
+  s.className='kw kw-'+lvl;
+  s.textContent=w;
+  const f=kwSizeFactor(w);
+  if(f<1) s.style.setProperty('--s',f);
+  return s;
+}
+function makeLine(items){
+  const line=document.createElement('div');
+  line.className='kw-line';
+  items.forEach(it=>line.appendChild(makeKw(it.w,it.lvl)));
+  return line;
+}
+function renderKeywordCloud(){
+  const words=keywordInput.value.split(/[\s,，、;；\/|·]+/).filter(Boolean).slice(0,9);
+  keywordCloud.innerHTML='';
+  if(!words.length){keywordCloud.style.display='none';return;}
+  keywordCloud.style.display='flex';
+  if(words.length===1){
+    keywordCloud.appendChild(makeLine([{w:words[0],lvl:0}]));
+    return;
+  }
+  if(words.length===2){
+    keywordCloud.appendChild(makeLine([{w:words[0],lvl:0}]));
+    keywordCloud.appendChild(makeLine([{w:words[1],lvl:1}]));
+    return;
+  }
+  keywordCloud.appendChild(makeLine([
+    {w:words[1],lvl:1},{w:words[0],lvl:0},{w:words[2],lvl:1}
+  ]));
+  const rest=words.slice(3);
+  if(rest.length) keywordCloud.appendChild(makeLine(rest.slice(0,3).map(w=>({w,lvl:2}))));
+  if(rest.length>3) keywordCloud.appendChild(makeLine(rest.slice(3).map(w=>({w,lvl:3}))));
+}
+keywordInput.addEventListener('input',renderKeywordCloud);
+
+/* ===== 保存 / 恢复 ===== */
+function save(){
+  const values=fields.map(el=>el.value);
+  try{localStorage.setItem(key,JSON.stringify(values));document.getElementById('status').textContent='已自动保存 · 内容保存在当前浏览器';}
+  catch(e){document.getElementById('status').textContent='浏览器存储空间不足，请及时打印保存';}
+}
+function restore(){
+  try{const values=JSON.parse(localStorage.getItem(key)||'[]');fields.forEach((el,i)=>{if(values[i]!==undefined)el.value=values[i];});}catch(e){}
+  textareas.forEach(autoGrow);
+  renderKeywordCloud();
+}
+fields.forEach(el=>el.addEventListener('input',save));
+textareas.forEach(ta=>ta.addEventListener('input',()=>autoGrow(ta)));
+
+/* ===== 图片上传（片段图高度自适应） ===== */
+document.querySelectorAll('.upload').forEach(input=>{
+ input.addEventListener('change',function(){
+  const file=this.files&&this.files[0];if(!file||!file.type.startsWith('image/'))return;
+  const container=this.parentElement,img=container.querySelector('img'),placeholder=container.querySelector('.placeholder');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    img.src=e.target.result;
+    img.style.display='block';
+    if(placeholder)placeholder.style.display='none';
+    if(container.classList.contains('scene-photo')) container.classList.add('has-img');
+  };
+  reader.readAsDataURL(file);
+ });
+});
+
+function clearForm(){
+ if(!confirm('确定清空所有填写内容吗？此操作无法撤销。'))return;
+ fields.forEach(el=>el.value='');localStorage.removeItem(key);
+ document.querySelectorAll('.upload').forEach(el=>el.value='');
+ document.querySelectorAll('.upload').forEach(el=>{
+   const c=el.parentElement,img=c.querySelector('img'),p=c.querySelector('.placeholder');
+   if(img){img.removeAttribute('src');img.style.display='none';}
+   if(p)p.style.display='flex';
+   c.classList.remove('has-img');
+ });
+ textareas.forEach(autoGrow);
+ renderKeywordCloud();
+ document.getElementById('status').textContent='表格已清空';
+}
+
+/* ===== 截图保存为图片（高度自适应完整内容） ===== */
+function cropToCoverDataURL(src, w, h){
+  return new Promise((resolve) => {
+    const tmp = new Image();
+    tmp.crossOrigin = 'anonymous';
+    tmp.onload = () => {
+      const nw = tmp.naturalWidth, nh = tmp.naturalHeight;
+      if(!nw || !nh) return resolve(src);
+      const scale = Math.max(w / nw, h / nh);
+      const sw = w / scale, sh = h / scale;
+      const sx = (nw - sw) / 2, sy = (nh - sh) / 2;
+      const dpr = Math.min(2, window.devicePixelRatio || 2);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * dpr));
+      c.height = Math.max(1, Math.round(h * dpr));
+      const ctx = c.getContext('2d');
+      ctx.drawImage(tmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/png'));
+    };
+    tmp.onerror = () => resolve(src);
+    tmp.src = src;
+  });
+}
+
+async function saveAsImage(){
+  const btn = document.getElementById('captureBtn');
+  const statusEl = document.getElementById('status');
+  if (typeof html2canvas === 'undefined') {
+    alert('图片生成库加载失败，请检查网络后重试，或使用打印保存。');
+    return;
+  }
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+  statusEl.textContent = '正在生成图片，请稍候…';
+
+  const book = document.querySelector('.book');
+  const scrollX = window.scrollX, scrollY = window.scrollY;
+  window.scrollTo(0, 0);
+
+  try { await document.fonts.ready; } catch(e){}
+
+  await Promise.all([...book.querySelectorAll('img')].map(img => {
+    if (img.style.display === 'none' || !img.getAttribute('src')) return Promise.resolve();
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    return new Promise(res => { img.onload = img.onerror = () => res(); });
+  }));
+
+  const tas = [...book.querySelectorAll('textarea')];
+  const taHeights = tas.map(ta => ta.style.height);
+  tas.forEach(ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  });
+
+  const imgs = [...book.querySelectorAll('img')];
+  const imgRecords = [];
+  for (const img of imgs) {
+    if (img.style.display === 'none' || !img.getAttribute('src')) continue;
+    if (img.closest('.scene-photo')) continue;
+    const rect = img.getBoundingClientRect();
+    if (!rect.width || !rect.height) continue;
+    imgRecords.push({ img, src: img.src });
+    try {
+      img.src = await cropToCoverDataURL(img.src, rect.width, rect.height);
+    } catch(e){}
+  }
+
+  const fullWidth = Math.ceil(book.offsetWidth);
+  const fullHeight = Math.ceil(book.scrollHeight);
+
+  const MAX_PIXELS = 180000000;
+  let scale = Math.min(2, window.devicePixelRatio || 2);
+  if (fullWidth * fullHeight * scale * scale > MAX_PIXELS) {
+    scale = Math.max(0.5, Math.sqrt(MAX_PIXELS / (fullWidth * fullHeight)));
+  }
+
+  let canvas = null;
+  try {
+    canvas = await html2canvas(book, {
+      scale: scale,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#f8f7f4',
+      logging: false,
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: Math.max(fullWidth, document.documentElement.clientWidth),
+      windowHeight: fullHeight + 200,
+      width: fullWidth,
+      height: fullHeight,
+      x: 0,
+      y: 0
+    });
+  } catch(err) {
+    console.error(err);
+    alert('图片生成失败，可能是内容过长。请尝试减少内容后重试，或使用打印保存。');
+  } finally {
+    tas.forEach((ta, i) => ta.style.height = taHeights[i]);
+    imgRecords.forEach(({ img, src }) => { img.src = src; });
+    window.scrollTo(scrollX, scrollY);
+    btn.disabled = false;
+    btn.classList.remove('is-loading');
+  }
+
+  if (!canvas) {
+    statusEl.textContent = '图片生成失败，请重试';
+    return;
+  }
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      statusEl.textContent = '图片生成失败，请重试';
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'AIRP-YEARBOOK-2026-' + dateStr + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    statusEl.textContent = '图片已生成并开始下载 · 内容仍保存在当前浏览器';
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+      statusEl.textContent = '图片已生成 · 若未自动保存，请长按图片保存到相册';
+    }
+  }, 'image/png');
+}
+
+restore();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { textareas.forEach(autoGrow); });
+}
+</script>
+</body></html>
